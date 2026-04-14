@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ассистент переводчика</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="brand-block">
+        <div class="brand-mark">A</div>
+        <div>
+          <div class="eyebrow">AI + Human Translation Workspace</div>
+          <h1>Ассистент переводчика</h1>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="ghost-btn">Сменить тему</button>
+        <button id="openAppBtn" class="primary-btn">Открыть рабочее пространство</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-card">
+        <div class="hero-copy">
+          <span class="badge">Production-ready MVP</span>
+          <h2>Рабочий продукт с backend, проектами, редактором и QA-контролем.</h2>
+          <p>
+            Загружайте TXT, DOCX и PDF, создавайте проекты, получайте черновой перевод через rule-based режим или реальный LLM API,
+            редактируйте сегменты, сохраняйте глоссарий, считайте метрики качества и экспортируйте результат.
+          </p>
+          <div class="hero-cta-row">
+            <button id="heroCreateProject" class="primary-btn">Создать проект</button>
+            <button id="heroDemoCase" class="secondary-btn">Загрузить тестовый кейс</button>
+          </div>
+          <div class="kpi-grid">
+            <div class="kpi-card"><span>API</span><strong>FastAPI + SQLite</strong></div>
+            <div class="kpi-card"><span>UI</span><strong>Browser-first product</strong></div>
+            <div class="kpi-card"><span>Export</span><strong>TXT / HTML / JSON / DOCX</strong></div>
+          </div>
+        </div>
+        <div class="hero-preview glass-panel">
+          <div class="preview-toolbar"><span></span><span></span><span></span></div>
+          <div class="preview-window">
+            <div class="preview-side">
+              <p class="preview-label">Source</p>
+              <div class="preview-block">The translator reviews the AI draft, corrects terminology, and validates cultural nuance.</div>
+            </div>
+            <div class="preview-side">
+              <p class="preview-label">Edited translation</p>
+              <div class="preview-block accent">Переводчик проверяет черновик ИИ, исправляет терминологию и уточняет культурные нюансы.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard-grid">
+        <aside class="sidebar glass-panel">
+          <div class="sidebar-head">
+            <h3>Проекты</h3>
+            <button id="refreshProjectsBtn" class="mini-btn">Обновить</button>
+          </div>
+          <div id="projectsList" class="projects-list"></div>
+        </aside>
+
+        <section class="workspace-column">
+          <div class="glass-panel control-panel">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Project setup</span>
+                <h3>Создание и настройка проекта</h3>
+              </div>
+              <div id="activeProjectBadge" class="status-pill">Нет открытого проекта</div>
+            </div>
+            <div class="form-grid">
+              <label><span>Название проекта</span><input id="projectName" type="text" placeholder="Например, Техническая инструкция" /></label>
+              <label><span>Язык оригинала</span><select id="sourceLang"></select></label>
+              <label><span>Язык перевода</span><select id="targetLang"></select></label>
+              <label><span>Тип текста</span><select id="textType"></select></label>
+            </div>
+            <div class="upload-row">
+              <label class="upload-box"><input id="fileInput" type="file" accept=".txt,.docx,.pdf" /><span>Загрузить TXT / DOCX / PDF</span></label>
+              <button id="demoCaseBtn" class="secondary-btn">Тестовый кейс</button>
+              <button id="createProjectBtn" class="primary-btn">Создать проект</button>
+              <button id="saveProjectBtn" class="ghost-btn">Сохранить текст</button>
+            </div>
+            <label class="textarea-label"><span>Исходный текст</span><textarea id="sourceText" rows="10" placeholder="Вставьте исходный текст или загрузите файл"></textarea></label>
+          </div>
+
+          <div class="glass-panel settings-panel">
+            <div class="panel-head compact-head"><div><span class="eyebrow">Translation engine</span><h3>Реальный режим перевода</h3></div></div>
+            <div class="form-grid compact-grid">
+              <label><span>Режим</span><select id="providerMode"><option>Rule-based</option><option>OpenAI-compatible API</option></select></label>
+              <label><span>Base URL</span><input id="providerBaseUrl" type="text" placeholder="https://api.openai.com/v1" /></label>
+              <label><span>Модель</span><input id="providerModel" type="text" placeholder="gpt-4.1-mini" /></label>
+              <label><span>API key</span><input id="providerApiKey" type="password" placeholder="sk-..." /></label>
+            </div>
+            <label class="textarea-label compact-textarea"><span>Стилевые пожелания</span><textarea id="stylePreferences" rows="3" placeholder="Например: нейтральный деловой стиль, избегать канцелярита"></textarea></label>
+            <div class="settings-actions">
+              <button id="saveSettingsBtn" class="ghost-btn">Сохранить настройки</button>
+              <button id="buildDraftBtn" class="primary-btn">Сделать черновой перевод</button>
+              <button id="runQaBtn" class="secondary-btn">Запустить QA</button>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card"><span>Сегменты</span><strong id="metricSegments">0</strong></div>
+            <div class="metric-card"><span>Изменено</span><strong id="metricChanged">0</strong></div>
+            <div class="metric-card"><span>QA score</span><strong id="metricScore">—</strong></div>
+            <div class="metric-card"><span>Вклад переводчика</span><strong id="metricContribution">—</strong></div>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="glass-panel workspace-panel">
+              <div class="panel-head compact-head"><div><span class="eyebrow">Editor</span><h3>Рабочая область</h3></div><button id="saveSegmentsBtn" class="primary-btn small-btn">Сохранить правки</button></div>
+              <div id="segmentsContainer" class="segments-container empty-state">Сначала создайте проект и постройте черновой перевод.</div>
+            </section>
+            <aside class="right-rail">
+              <section class="glass-panel glossary-panel">
+                <div class="panel-head compact-head"><div><span class="eyebrow">Glossary</span><h3>Глоссарий</h3></div></div>
+                <div class="glossary-actions"><button id="suggestGlossaryBtn" class="secondary-btn small-btn">Подобрать термины</button><button id="addGlossaryRowBtn" class="ghost-btn small-btn">Добавить строку</button><button id="saveGlossaryBtn" class="primary-btn small-btn">Сохранить</button></div>
+                <div id="glossaryTable" class="glossary-table"></div>
+              </section>
+              <section class="glass-panel qa-panel">
+                <div class="panel-head compact-head"><div><span class="eyebrow">Quality</span><h3>AI-review</h3></div></div>
+                <div id="qaSummary" class="qa-summary empty-state">Здесь появится отчёт по качеству.</div>
+                <div class="export-actions"><a id="exportTxtLink" class="ghost-link disabled-link">TXT</a><a id="exportHtmlLink" class="ghost-link disabled-link">HTML</a><a id="exportJsonLink" class="ghost-link disabled-link">JSON</a><a id="exportDocxLink" class="ghost-link disabled-link">DOCX</a></div>
+              </section>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
